@@ -1,69 +1,228 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import Link from 'next/link';
+import {
+  School, Shield, ClipboardCheck, QrCode, IndianRupee,
+  BookOpen, Trophy, Users, Star, ArrowRight, Phone, Mail, MapPin,
+  CheckCircle,
+} from 'lucide-react';
+
+const FEATURES = [
+  { icon: Users,         title: 'Admission CRM',       desc: 'Track every inquiry from walk-in to enrolled student across a live Kanban pipeline.',      color: 'bg-blue-100 text-blue-700'   },
+  { icon: ClipboardCheck,title: 'Smart Attendance',    desc: 'One-tap daily attendance with instant SMS alerts to parents when a child is marked absent.', color: 'bg-green-100 text-green-700' },
+  { icon: QrCode,        title: 'Digital Gate Pass',   desc: 'Parents generate a time-bound OTP/QR code for authorized guardian pickups — zero paperwork.', color: 'bg-purple-100 text-purple-700'},
+  { icon: IndianRupee,   title: 'Fee Management',      desc: 'Term-wise fee tracking, concession tags, and downloadable ₹ receipts in seconds.',           color: 'bg-amber-100 text-amber-700' },
+  { icon: BookOpen,      title: 'Little Steps Diary',  desc: 'Teachers log daily activity tags — lunch, homework, notes — visible to parents in real time.', color: 'bg-pink-100 text-pink-700'   },
+  { icon: Trophy,        title: 'House Points Board',  desc: 'Red, Blue, Green & Yellow house leaderboard keeps convent spirit alive every single day.',    color: 'bg-red-100 text-red-700'     },
+];
+
+const ROLES = [
+  {
+    role: 'Parents',
+    icon: '👨‍👩‍👧',
+    color: 'border-blue-200 hover:border-blue-400',
+    badge: 'bg-blue-50 text-blue-700',
+    points: [
+      'View attendance & absence alerts',
+      'Generate guardian pickup Gate Pass',
+      'Download fee receipts instantly',
+      'Read daily Little Steps diary',
+    ],
+  },
+  {
+    role: 'Teachers',
+    icon: '👩‍🏫',
+    color: 'border-green-200 hover:border-green-400',
+    badge: 'bg-green-50 text-green-700',
+    points: [
+      'Mark class attendance in one tap',
+      'Tag daily student activities',
+      'Award house points on the spot',
+      'Parent notification in one click',
+    ],
+  },
+  {
+    role: 'Principal / Admin',
+    icon: '🏫',
+    color: 'border-amber-200 hover:border-amber-400',
+    badge: 'bg-amber-50 text-amber-700',
+    points: [
+      'Full admission inquiry pipeline',
+      'Convert verified inquiry to student',
+      'School-wide analytics dashboard',
+      'Manage all roles & permissions',
+    ],
+  },
+];
+
+const STATS = [
+  { value: '500+', label: 'Students Enrolled' },
+  { value: '30+',  label: 'Teaching Staff'    },
+  { value: 'Nursery–5', label: 'Classes Offered' },
+  { value: '4',    label: 'House Teams'       },
+];
+
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-white font-sans">
+
+      {/* ── NAV ── */}
+      <nav className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-100 shadow-sm">
+        <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 bg-blue-950 text-amber-400 rounded-full flex items-center justify-center">
+              <School className="w-4 h-4" />
+            </div>
+            <span className="font-bold text-blue-950 text-sm leading-tight">
+              St. Mary&apos;s Convent<br />
+              <span className="font-normal text-xs text-slate-500">& Primary School</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-3">
+            <a href="#features" className="hidden sm:block text-sm text-slate-600 hover:text-blue-950 transition">Features</a>
+            <a href="#roles"    className="hidden sm:block text-sm text-slate-600 hover:text-blue-950 transition">Who it&apos;s for</a>
+            <Link href="/login"
+              className="bg-blue-950 hover:bg-blue-900 text-white text-sm font-semibold px-4 py-2 rounded-xl transition flex items-center gap-1.5">
+              Enter Portal <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </nav>
+
+      {/* ── HERO ── */}
+      <section className="bg-blue-950 text-white overflow-hidden relative">
+        {/* Decorative circles */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-400/10 rounded-full -translate-x-1/2 translate-y-1/2 pointer-events-none" />
+
+        <div className="max-w-6xl mx-auto px-5 py-20 md:py-28 relative z-10">
+          <div className="max-w-2xl">
+            {/* Badge */}
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full mb-6">
+              <Star className="w-3 h-3" /> Est. 1998 · &quot;Light to Enlighten&quot;
+            </span>
+
+            <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
+              The Smarter Way to<br />
+              <span className="text-amber-400">Run Your School.</span>
+            </h1>
+
+            <p className="text-blue-200 text-lg leading-relaxed mb-8 max-w-xl">
+              St. Mary&apos;s Convent CRM brings admissions, attendance, fees, and parent communication
+              into one clean portal — built for Nursery to Class&nbsp;5.
+            </p>
+
+            <div className="flex flex-wrap gap-3">
+              <Link href="/login"
+                className="bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold px-6 py-3 rounded-xl flex items-center gap-2 transition text-sm shadow-lg shadow-amber-400/20">
+                Enter School Portal <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a href="#features"
+                className="border border-white/20 hover:bg-white/10 text-white font-medium px-6 py-3 rounded-xl transition text-sm">
+                See Features
+              </a>
+            </div>
+          </div>
         </div>
-      </main>
+
+        {/* Stats ribbon */}
+        <div className="border-t border-white/10 bg-white/5">
+          <div className="max-w-6xl mx-auto px-5 py-5 grid grid-cols-2 md:grid-cols-4 gap-4">
+            {STATS.map(s => (
+              <div key={s.label} className="text-center">
+                <p className="text-2xl font-extrabold text-amber-400">{s.value}</p>
+                <p className="text-xs text-blue-300 mt-0.5">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── FEATURES ── */}
+      <section id="features" className="py-20 bg-slate-50">
+        <div className="max-w-6xl mx-auto px-5">
+          <div className="text-center mb-12">
+            <span className="text-xs font-bold uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full">Everything in one place</span>
+            <h2 className="text-3xl font-extrabold text-slate-900 mt-4">Built for Convent &amp; Primary Schools</h2>
+            <p className="text-slate-500 mt-3 max-w-xl mx-auto text-sm leading-relaxed">
+              Every module is designed around the real daily needs of a primary school — from guardian pickups to house point boards.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {FEATURES.map(f => (
+              <div key={f.title} className="bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-md transition">
+                <div className={`${f.color} w-10 h-10 rounded-xl flex items-center justify-center mb-4`}>
+                  <f.icon className="w-5 h-5" />
+                </div>
+                <h3 className="font-bold text-slate-800 mb-2">{f.title}</h3>
+                <p className="text-sm text-slate-500 leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── WHO IT'S FOR ── */}
+      <section id="roles" className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-5">
+          <div className="text-center mb-12">
+            <span className="text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-50 px-3 py-1 rounded-full">Role-based access</span>
+            <h2 className="text-3xl font-extrabold text-slate-900 mt-4">Designed for Every Role</h2>
+            <p className="text-slate-500 mt-3 max-w-xl mx-auto text-sm">
+              Each user sees only what they need — no clutter, no confusion.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {ROLES.map(r => (
+              <div key={r.role} className={`border-2 ${r.color} rounded-2xl p-6 transition`}>
+                <div className="text-4xl mb-4">{r.icon}</div>
+                <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${r.badge}`}>{r.role}</span>
+                <ul className="mt-4 space-y-2.5">
+                  {r.points.map(pt => (
+                    <li key={pt} className="flex items-start gap-2 text-sm text-slate-700">
+                      <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <Link href="/login"
+              className="inline-flex items-center gap-2 bg-blue-950 hover:bg-blue-900 text-white font-bold px-8 py-3.5 rounded-xl transition text-sm shadow-lg shadow-blue-950/20">
+              <Shield className="w-4 h-4" /> Login to Your Portal
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FOOTER ── */}
+      <footer className="bg-blue-950 text-white py-10">
+        <div className="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-amber-400 text-blue-950 rounded-full flex items-center justify-center flex-shrink-0">
+              <School className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="font-bold text-sm">St. Mary&apos;s Convent &amp; Primary School</p>
+              <p className="text-xs text-blue-300">&quot;Light to Enlighten&quot; · Est. 1998</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2 text-xs text-blue-300">
+            <span className="flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> +91 90000 11111</span>
+            <span className="flex items-center gap-2"><Mail  className="w-3.5 h-3.5" /> admin@stmarys.edu.in</span>
+            <span className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5" /> Sector 12, New Delhi — 110001</span>
+          </div>
+
+          <p className="text-xs text-blue-400">© 2026 St. Mary&apos;s Convent School. All rights reserved.</p>
+        </div>
+      </footer>
+
     </div>
   );
 }
