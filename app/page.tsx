@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import CampusBuddy from './components/CampusBuddy';
 import {
   School, Shield, ClipboardCheck, QrCode, IndianRupee,
@@ -100,39 +101,105 @@ export default function LandingPage() {
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-400/10 rounded-full -translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
-        <div className="max-w-6xl mx-auto px-5 py-20 md:py-28 relative z-10">
-          <div className="max-w-2xl">
-            {/* Badge */}
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full mb-6">
-              <Star className="w-3 h-3" /> Est. 1998 · &quot;Light to Enlighten&quot;
-            </span>
+        <div className="max-w-6xl mx-auto px-5 py-16 md:py-24 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-            <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
-              The Smarter Way to<br />
-              <span className="text-amber-400">Run Your School.</span>
-            </h1>
+            {/* ── Left column — text ── */}
+            <div className="lg:col-span-6">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full mb-6">
+                <Star className="w-3 h-3" /> Est. 1998 · &quot;Light to Enlighten&quot;
+              </span>
 
-            <p className="text-blue-200 text-lg leading-relaxed mb-8 max-w-xl">
-              St. Mary&apos;s Convent CRM brings admissions, attendance, fees, and parent communication
-              into one clean portal — built for Nursery to Class&nbsp;5.
-            </p>
+              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
+                The Smarter Way to<br />
+                <span className="text-amber-400">Run Your School.</span>
+              </h1>
 
-            <div className="flex flex-wrap gap-3">
-              <Link href="/login"
-                className="bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold px-6 py-3 rounded-xl flex items-center gap-2 transition text-sm shadow-lg shadow-amber-400/20">
-                Enter School Portal <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a href="#features"
-                className="border border-white/20 hover:bg-white/10 text-white font-medium px-6 py-3 rounded-xl transition text-sm">
-                See Features
-              </a>
+              <p className="text-blue-200 text-lg leading-relaxed mb-8 max-w-xl">
+                St. Mary&apos;s Convent CRM brings admissions, attendance, fees, and parent communication
+                into one clean portal — built for Nursery to Class&nbsp;5.
+              </p>
+
+              <div className="flex flex-wrap gap-3">
+                <Link href="/login"
+                  className="bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold px-6 py-3 rounded-xl flex items-center gap-2 transition text-sm shadow-lg shadow-amber-400/20">
+                  Enter School Portal <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a href="#features"
+                  className="border border-white/20 hover:bg-white/10 text-white font-medium px-6 py-3 rounded-xl transition text-sm">
+                  See Features
+                </a>
+              </div>
+              <p className="text-sm text-blue-300 mt-4">
+                New admission?{' '}
+                <Link href="/register" className="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2">
+                  Register here →
+                </Link>
+              </p>
             </div>
-            <p className="text-sm text-blue-300 mt-4">
-              New admission?{' '}
-              <Link href="/register" className="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2">
-                Register here →
-              </Link>
-            </p>
+
+            {/* ── Right column — school life visual collage ── */}
+            <div className="lg:col-span-6 hidden lg:block">
+              <div className="relative">
+
+                {/* Decorative amber rings */}
+                <div className="absolute -top-8 -right-8 w-[380px] h-[380px] border border-amber-400/20 rounded-full pointer-events-none" />
+                <div className="absolute -top-3 -right-3 w-[320px] h-[320px] border border-dashed border-amber-400/15 rounded-full pointer-events-none" />
+
+                {/* Floating school icons */}
+                <BookOpen className="absolute top-3 left-0 w-5 h-5 text-amber-400/25 pointer-events-none" />
+                <Star    className="absolute bottom-20 right-1 w-4 h-4 text-amber-400/30 pointer-events-none" />
+                <Star    className="absolute top-20 right-6 w-3 h-3 text-white/15 pointer-events-none" />
+                <Trophy  className="absolute bottom-6 left-2 w-4 h-4 text-amber-400/20 pointer-events-none" />
+
+                {/* Main school image — dark bg blends into navy hero */}
+                <div className="relative">
+                  <Image
+                    src="/hero-school.png"
+                    alt="St. Mary's Convent — classroom scene with teacher and students"
+                    width={560}
+                    height={460}
+                    className="w-full h-auto"
+                    priority
+                  />
+
+                  {/* Floating card — Attendance (top-left of image) */}
+                  <div className="absolute top-[8%] left-[3%] bg-white rounded-2xl shadow-xl px-3 py-2 flex items-center gap-2 z-10">
+                    <div className="w-7 h-7 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-bold text-slate-800">Class 1-A Attendance</p>
+                      <p className="text-[10px] font-semibold text-green-600">28/30 Present</p>
+                    </div>
+                  </div>
+
+                  {/* Floating card — House Points (bottom-right of image) */}
+                  <div className="absolute bottom-[26%] right-[2%] bg-white rounded-2xl shadow-xl px-3 py-2 flex items-center gap-2 z-10">
+                    <div className="w-7 h-7 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Trophy className="w-4 h-4 text-amber-500" />
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-bold text-slate-800">+5 House Points</p>
+                      <p className="text-[10px] text-slate-500">awarded to Aarav Sharma</p>
+                    </div>
+                  </div>
+
+                  {/* Floating card — Student badge (bottom-left of image) */}
+                  <div className="absolute bottom-[8%] left-[6%] bg-white rounded-2xl shadow-xl px-3 py-2 flex items-center gap-2 z-10">
+                    <div className="w-7 h-7 bg-blue-600 rounded-full text-white flex items-center justify-center font-bold text-sm flex-shrink-0">
+                      A
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-bold text-slate-800">Aarav Sharma</p>
+                      <p className="text-[10px] text-slate-500">Class 1-A • Blue House</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
           </div>
         </div>
 
