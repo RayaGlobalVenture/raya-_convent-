@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import CampusBuddy from './components/CampusBuddy';
 import {
   School, Shield, ClipboardCheck, QrCode, IndianRupee,
   BookOpen, Trophy, Users, Star, ArrowRight, Phone, Mail, MapPin,
@@ -81,6 +82,10 @@ export default function LandingPage() {
           <div className="flex items-center gap-3">
             <a href="#features" className="hidden sm:block text-sm text-slate-600 hover:text-blue-950 transition">Features</a>
             <a href="#roles"    className="hidden sm:block text-sm text-slate-600 hover:text-blue-950 transition">Who it&apos;s for</a>
+            <Link href="/register"
+              className="hidden sm:flex border border-blue-950 text-blue-950 hover:bg-blue-50 text-sm font-medium px-4 py-2 rounded-xl transition items-center gap-1.5">
+              Register / Entrance Exam
+            </Link>
             <Link href="/login"
               className="bg-blue-950 hover:bg-blue-900 text-white text-sm font-semibold px-4 py-2 rounded-xl transition flex items-center gap-1.5">
               Enter Portal <ArrowRight className="w-3.5 h-3.5" />
@@ -122,6 +127,12 @@ export default function LandingPage() {
                 See Features
               </a>
             </div>
+            <p className="text-sm text-blue-300 mt-4">
+              New admission?{' '}
+              <Link href="/register" className="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2">
+                Register here →
+              </Link>
+            </p>
           </div>
         </div>
 
@@ -223,6 +234,7 @@ export default function LandingPage() {
         </div>
       </footer>
 
+      <CampusBuddy />
     </div>
   );
 }
