@@ -132,6 +132,13 @@ export default function LoginPage() {
               <p className="text-center text-xs text-slate-400">
                 <Link href="/" className="text-blue-700 hover:underline">← Back to Home</Link>
               </p>
+
+              <p className="text-center text-xs text-slate-500">
+                New admission?{' '}
+                <Link href="/register" className="text-blue-700 font-semibold hover:underline">
+                  Register here →
+                </Link>
+              </p>
             </form>
           ) : (
             <form onSubmit={handleSignIn} className="space-y-5">

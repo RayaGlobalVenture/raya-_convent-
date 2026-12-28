@@ -6,7 +6,8 @@ import CampusBuddy from './components/CampusBuddy';
 import {
   School, Shield, ClipboardCheck, QrCode, IndianRupee,
   BookOpen, Trophy, Users, Star, ArrowRight, Phone, Mail, MapPin,
-  CheckCircle,
+  CheckCircle, Lock, Receipt, Banknote, CreditCard, FileText,
+  BadgeIndianRupee, Tag, Bus, Calculator,
 } from 'lucide-react';
 
 const FEATURES = [
@@ -241,6 +242,143 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* ── FINANCE & FEE MANAGEMENT ── */}
+      <section className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          {/* Header row */}
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-12 gap-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-slate-500 text-xs font-semibold tracking-wide mb-4">
+                <Lock className="w-3 h-3" /> SECURE FINANCIAL ECOSYSTEM
+              </span>
+              <h2 className="text-3xl font-bold text-blue-950 mb-3">Finance &amp; Fee Management</h2>
+              <p className="text-slate-600 max-w-2xl text-sm leading-relaxed">
+                Complete digital fee collection, automated billing, and transparent staff payroll
+                tailored for St. Mary&apos;s Convent &amp; Primary School.
+              </p>
+            </div>
+            <Link href="/admin/fees-payroll">
+              <button className="shrink-0 rounded-full border-2 border-blue-950 text-blue-950 px-5 py-2 text-sm font-semibold hover:bg-blue-950 hover:text-white transition-colors">
+                View All Modules →
+              </button>
+            </Link>
+          </div>
+
+          {/* 3×3 tile grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            {/* 1. Fee & Billing */}
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+              <div>
+                <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50">
+                  <Receipt className="w-5 h-5 text-blue-700" />
+                </div>
+                <h3 className="text-base font-bold text-blue-950 mb-1">Fee &amp; Billing</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">Class-wise fee structures (Nursery to Class 5) and digital billing.</p>
+              </div>
+            </div>
+
+            {/* 2. Staff Payroll */}
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+              <div>
+                <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50">
+                  <Banknote className="w-5 h-5 text-blue-700" />
+                </div>
+                <h3 className="text-base font-bold text-blue-950 mb-1">Staff Payroll</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">Teacher salaries, provident fund logs, and payroll deposits.</p>
+              </div>
+            </div>
+
+            {/* 3. Online Fee Collection */}
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+              <div>
+                <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50">
+                  <CreditCard className="w-5 h-5 text-blue-700" />
+                </div>
+                <h3 className="text-base font-bold text-blue-950 mb-1">Online Fee Collection</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">Parent payment gateway supporting UPI, Net Banking, and cards.</p>
+              </div>
+            </div>
+
+            {/* 4. Demand Bills */}
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+              <div>
+                <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50">
+                  <FileText className="w-5 h-5 text-blue-700" />
+                </div>
+                <h3 className="text-base font-bold text-blue-950 mb-1">Demand Bills</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">Generate and track demand bills for term dues and outstanding balances.</p>
+              </div>
+            </div>
+
+            {/* 5. Student Fee Card — amber/gold highlight */}
+            <div className="rounded-xl border border-amber-200 bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+              <div>
+                <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-amber-50">
+                  <BadgeIndianRupee className="w-5 h-5 text-amber-600" />
+                </div>
+                <h3 className="text-base font-bold text-blue-950 mb-1">Student Fee Card</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">Annual tracking of term dues, pending amounts, and student ledger cards.</p>
+              </div>
+            </div>
+
+            {/* 6. Concessions & Scholarships */}
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+              <div>
+                <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50">
+                  <Tag className="w-5 h-5 text-blue-700" />
+                </div>
+                <h3 className="text-base font-bold text-blue-950 mb-1">Concessions &amp; Scholarships</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">Convent waivers, sibling discounts, and financial aid tracking.</p>
+              </div>
+            </div>
+
+            {/* 7. Transport Fee Management */}
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+              <div>
+                <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50">
+                  <Bus className="w-5 h-5 text-blue-700" />
+                </div>
+                <h3 className="text-base font-bold text-blue-950 mb-1">Transport Fee Management</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">Route-wise transport fee tracking, monthly ledgers, and bus billings.</p>
+              </div>
+            </div>
+
+            {/* 8. Tally App Integration */}
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+              <div>
+                <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50">
+                  <Calculator className="w-5 h-5 text-blue-700" />
+                </div>
+                <h3 className="text-base font-bold text-blue-950 mb-1">Tally App Integration</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">Seamless sync of school accounts, receipts, and invoices with Tally.</p>
+              </div>
+            </div>
+
+            {/* 9. Accounts & Bill Entry */}
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+              <div>
+                <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50">
+                  <BookOpen className="w-5 h-5 text-blue-700" />
+                </div>
+                <h3 className="text-base font-bold text-blue-950 mb-1">Accounts &amp; Bill Entry</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">Record day-book ledgers, vendor invoices, expenses, and reports.</p>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Trust strip */}
+          <div className="mt-10 text-center">
+            <span className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white border border-slate-200 text-slate-500 text-xs font-medium">
+              🔒 Secure Financial Ecosystem &nbsp;•&nbsp; UPI &amp; Bank Integration &nbsp;•&nbsp; Audit-Ready Records
+            </span>
+          </div>
+
+        </div>
+      </section>
+
       {/* ── WHO IT'S FOR ── */}
       <section id="roles" className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-5">
@@ -275,6 +413,58 @@ export default function LandingPage() {
               <Shield className="w-4 h-4" /> Login to Your Portal
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* ── FIND US ── */}
+      <section className="bg-blue-950 text-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2">
+
+          {/* Left — contact info panel */}
+          <div className="px-10 py-16 flex flex-col justify-center gap-8">
+            <div>
+              <div className="w-10 h-1 bg-amber-400 mb-5 rounded-full" />
+              <h2 className="text-3xl font-extrabold mb-2">In Touch With Us</h2>
+              <p className="text-blue-300 text-sm">We&apos;d love to hear from you.</p>
+            </div>
+
+            <div className="border-b border-white/10 pb-6">
+              <p className="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Phone Number</p>
+              <span className="flex items-center gap-2 text-sm">
+                <Phone className="w-4 h-4 text-amber-400" /> +91 90000 11111
+              </span>
+            </div>
+
+            <div className="border-b border-white/10 pb-6">
+              <p className="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Email</p>
+              <span className="flex items-center gap-2 text-sm">
+                <Mail className="w-4 h-4 text-amber-400" /> admin@stmarys.edu.in
+              </span>
+            </div>
+
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Address</p>
+              <span className="flex items-start gap-2 text-sm leading-relaxed">
+                <MapPin className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+                Sector 12, New Delhi — 110001
+              </span>
+            </div>
+          </div>
+
+          {/* Right — Google Maps embed */}
+          <div className="h-96 lg:h-auto" style={{ minHeight: '380px' }}>
+            <iframe
+              src="https://maps.google.com/maps?q=Sector+12,+New+Delhi,+Delhi&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0, display: 'block', minHeight: '380px' }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="St. Mary's Convent School Location"
+            />
+          </div>
+
         </div>
       </section>
 

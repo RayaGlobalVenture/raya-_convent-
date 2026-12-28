@@ -16,10 +16,11 @@ const NAV_ITEMS: Record<Role, { href: string; label: string; icon: React.Element
     { href: '/teacher',        label: 'Attendance',   icon: ClipboardList },
   ],
   ADMIN: [
-    { href: '/admin/admissions',    label: 'Admissions',    icon: Users          },
-    { href: '/admin/notifications', label: 'Notifications', icon: Bell           },
-    { href: '/admin/pre-tests',     label: 'Pre-Tests',     icon: ClipboardCheck },
-    { href: '/admin/fees-payroll',  label: 'Fees & Payroll',icon: IndianRupee    },
+    { href: '/admin/admissions',     label: 'Admissions',         icon: Users          },
+    { href: '/admin/registrations',  label: 'All Registrations',  icon: ClipboardList  },
+    { href: '/admin/notifications',  label: 'Notifications',      icon: Bell           },
+    { href: '/admin/pre-tests',      label: 'Pre-Tests',          icon: ClipboardCheck },
+    { href: '/admin/fees-payroll',   label: 'Fees & Payroll',     icon: IndianRupee    },
   ],
   ACCOUNTANT: [
     { href: '/admin/admissions', label: 'Fees',       icon: IndianRupee },

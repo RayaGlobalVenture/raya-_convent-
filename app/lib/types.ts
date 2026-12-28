@@ -71,10 +71,16 @@ export interface AdmissionInquiry {
   applyingClass: string;
   parentName: string;
   parentPhone: string;
-  source: 'Walk-in' | 'Phone' | 'Website' | 'Referral';
+  source: 'Walk-in' | 'Phone' | 'Website' | 'Referral' | 'Social Media' | 'Exam Poster';
   stage: InquiryStage;
   date: string;
   docsVerified: boolean;
+  registrationId?: string;
+  inquiryType?: 'ADMISSION_INQUIRY' | 'EXAM_REGISTRATION';
+  interestLevel?: 'HIGH' | 'MEDIUM' | 'EXPLORING';
+  examDate?: string;
+  locality?: string;
+  email?: string;
 }
 
 // Notifications

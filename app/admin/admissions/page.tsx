@@ -1,9 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Phone, Globe, Users, ArrowRight, CheckCircle, UserPlus } from 'lucide-react';
 import { ADMISSION_INQUIRIES } from '../../lib/dummyData';
+import { getInquiries } from '../../lib/inquiryStore';
 import type { AdmissionInquiry, InquiryStage } from '../../lib/types';
+
+type FilterPill = 'ALL' | 'EXAM' | 'HIGH_INTEREST';
 
 const STAGES: { id: InquiryStage; label: string; color: string; border: string; header: string }[] = [
   { id: 'NEW_INQUIRY',      label: '1. New Inquiry',         color: 'bg-slate-50',  border: 'border-slate-200',  header: 'bg-slate-100 text-slate-700'  },
@@ -15,15 +18,22 @@ const STAGES: { id: InquiryStage; label: string; color: string; border: string; 
 const STAGE_ORDER: InquiryStage[] = ['NEW_INQUIRY', 'CAMPUS_VISIT', 'DOC_VERIFICATION', 'ENROLLED'];
 
 const SOURCE_ICON: Record<string, React.ReactNode> = {
-  'Walk-in':  <Users className="w-3 h-3" />,
-  'Phone':    <Phone className="w-3 h-3" />,
-  'Website':  <Globe className="w-3 h-3" />,
-  'Referral': <Users className="w-3 h-3" />,
+  'Walk-in':     <Users className="w-3 h-3" />,
+  'Phone':       <Phone className="w-3 h-3" />,
+  'Website':     <Globe className="w-3 h-3" />,
+  'Referral':    <Users className="w-3 h-3" />,
+  'Social Media':<Globe className="w-3 h-3" />,
+  'Exam Poster': <Users className="w-3 h-3" />,
 };
 
 export default function AdmissionsBoard() {
   const [inquiries, setInquiries] = useState<AdmissionInquiry[]>(ADMISSION_INQUIRIES);
   const [enrolledIds, setEnrolledIds] = useState<Set<string>>(new Set());
+  const [filter, setFilter] = useState<FilterPill>('ALL');
+
+  useEffect(() => {
+    setInquiries(getInquiries());
+  }, []);
 
   function moveForward(id: string) {
     setInquiries(prev => prev.map(inq => {
@@ -39,13 +49,19 @@ export default function AdmissionsBoard() {
     moveForward(id);
   }
 
-  const byStage = (stage: InquiryStage) => inquiries.filter(i => i.stage === stage);
+  const filteredInquiries = inquiries.filter(i => {
+    if (filter === 'EXAM')          return i.inquiryType === 'EXAM_REGISTRATION';
+    if (filter === 'HIGH_INTEREST') return i.interestLevel === 'HIGH';
+    return true;
+  });
+
+  const byStage = (stage: InquiryStage) => filteredInquiries.filter(i => i.stage === stage);
 
   const stats = {
     total:    inquiries.length,
-    visit:    byStage('CAMPUS_VISIT').length,
-    verified: byStage('DOC_VERIFICATION').length,
-    enrolled: byStage('ENROLLED').length,
+    visit:    inquiries.filter(i => i.stage === 'CAMPUS_VISIT').length,
+    verified: inquiries.filter(i => i.stage === 'DOC_VERIFICATION').length,
+    enrolled: inquiries.filter(i => i.stage === 'ENROLLED').length,
   };
 
   return (
@@ -69,6 +85,24 @@ export default function AdmissionsBoard() {
             <p className={`text-3xl font-bold ${s.color}`}>{s.value}</p>
             <p className="text-xs text-slate-500 mt-1">{s.label}</p>
           </div>
+        ))}
+      </div>
+
+      {/* Filter Pills */}
+      <div className="flex flex-wrap gap-2">
+        {([
+          { id: 'ALL',           label: `All (${inquiries.length})` },
+          { id: 'EXAM',          label: `Exam Registered (${inquiries.filter(i => i.inquiryType === 'EXAM_REGISTRATION').length})` },
+          { id: 'HIGH_INTEREST', label: `High Interest (${inquiries.filter(i => i.interestLevel === 'HIGH').length})` },
+        ] as { id: FilterPill; label: string }[]).map(p => (
+          <button key={p.id} onClick={() => setFilter(p.id)}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition ${
+              filter === p.id
+                ? 'bg-blue-950 border-blue-950 text-white'
+                : 'border-slate-300 text-slate-600 hover:border-slate-400 bg-white'
+            }`}>
+            {p.label}
+          </button>
         ))}
       </div>
 
@@ -99,6 +133,21 @@ export default function AdmissionsBoard() {
                       <span className="flex items-center gap-1 text-xs text-slate-400 flex-shrink-0">
                         {SOURCE_ICON[inq.source]} {inq.source}
                       </span>
+                    </div>
+
+                    {/* Type & Interest Badges */}
+                    <div className="flex flex-wrap gap-1">
+                      {inq.inquiryType === 'EXAM_REGISTRATION' ? (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-200">Exam</span>
+                      ) : (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-200">Inquiry</span>
+                      )}
+                      {inq.interestLevel === 'HIGH' && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-200">High Interest</span>
+                      )}
+                      {inq.registrationId && (
+                        <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">{inq.registrationId}</span>
+                      )}
                     </div>
 
                     <div className="text-xs text-slate-600">

@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "St. Mary's Convent & Primary School — CRM Portal",
-  description: "Convent & Primary School Management System",
+  title: "SchoolHive · St. Mary's Convent School",
+  description: "The smarter way to run your school.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
