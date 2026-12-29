@@ -1,22 +1,32 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Save, Trophy, Coffee, BookOpen, CheckCircle } from 'lucide-react';
 import { CLASS_1A_STUDENTS, INITIAL_ATTENDANCE, LITTLE_STEPS_LOGS } from '../lib/dummyData';
-import type { AttendanceRecord, LittleStepsLog } from '../lib/types';
+import { getStudents, getTodayAttendance, saveAttendance, getLittleStepsLogs, saveLittleStepsLog } from '../lib/db/attendance';
+import { useSchool } from '../context/SchoolContext';
+import type { AttendanceRecord, LittleStepsLog, Student } from '../lib/types';
 
 const HOUSE_DOT: Record<string, string> = {
   Blue: 'bg-blue-500', Red: 'bg-red-500', Green: 'bg-green-500', Yellow: 'bg-yellow-500',
 };
 
 export default function TeacherRegister() {
+  const { school } = useSchool();
+  const [students, setStudents]     = useState<Student[]>(CLASS_1A_STUDENTS);
   const [attendance, setAttendance] = useState<Record<string, AttendanceRecord>>(INITIAL_ATTENDANCE);
   const [logs, setLogs]             = useState<LittleStepsLog[]>(LITTLE_STEPS_LOGS);
   const [saved, setSaved]           = useState(false);
 
+  useEffect(() => {
+    getStudents(school.id).then(setStudents);
+    getTodayAttendance(school.id).then(setAttendance);
+    getLittleStepsLogs(school.id).then(setLogs);
+  }, [school.id]);
+
   const presentCount = Object.values(attendance).filter(r => r.status === 'PRESENT').length;
   const absentCount  = Object.values(attendance).filter(r => r.status === 'ABSENT').length;
-  const total        = CLASS_1A_STUDENTS.length;
+  const total        = students.length;
 
   function toggleAttendance(studentId: string) {
     setAttendance(prev => ({
@@ -40,10 +50,12 @@ export default function TeacherRegister() {
       housePointsAwarded: points,
     };
     setLogs(prev => [newLog, ...prev]);
+    saveLittleStepsLog(newLog, school.id);
     setSaved(false);
   }
 
   function handleSave() {
+    saveAttendance(attendance, school.id);
     setSaved(true);
     setTimeout(() => setSaved(false), 4000);
   }
@@ -79,7 +91,7 @@ export default function TeacherRegister() {
           <span className="col-span-4">Quick Tags</span>
         </div>
 
-        {CLASS_1A_STUDENTS.map(student => {
+        {students.map(student => {
           const rec     = attendance[student.id];
           const isPresent = rec?.status === 'PRESENT';
 
@@ -137,7 +149,7 @@ export default function TeacherRegister() {
           <h2 className="font-bold text-slate-800 mb-3 text-sm">Recent Activity Tags (Live)</h2>
           <div className="space-y-2 max-h-40 overflow-y-auto">
             {logs.slice(0, 6).map(log => {
-              const student = CLASS_1A_STUDENTS.find(s => s.id === log.studentId);
+              const student = students.find(s => s.id === log.studentId);
               return (
                 <div key={log.id} className="flex items-start gap-3 text-xs">
                   <span className="text-slate-400 flex-shrink-0 w-14">{log.time}</span>

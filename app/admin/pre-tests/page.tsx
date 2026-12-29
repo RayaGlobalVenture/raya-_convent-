@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react';
 import { ClipboardCheck, Plus, X, CheckCircle, AlertCircle, LayoutGrid, List, Play, RotateCcw } from 'lucide-react';
 import StatusCard from '../../components/StatusCard';
 import PreTestQuizModal from '../../components/PreTestQuizModal';
-import { PRE_TEST_RECORDS } from '../../lib/dummyData';
+import { getPreTestRecords, savePreTestRecord } from '../../lib/db/pretests';
+import { useSchool } from '../../context/SchoolContext';
 import type { PreTestRecord, PreTestCategory, FitnessStatus, PreTestResult, TestCategory } from '../../lib/types';
 
 // ── helpers ──────────────────────────────────────────────────────────────────
@@ -72,8 +73,13 @@ const EMPTY_FORM = {
 // ── component ─────────────────────────────────────────────────────────────────
 
 export default function PreTestsPage() {
-  const [records, setRecords]         = useState<PreTestRecord[]>(PRE_TEST_RECORDS);
+  const { school } = useSchool();
+  const [records, setRecords]         = useState<PreTestRecord[]>([]);
   const [tab, setTab]                 = useState<PreTestCategory>('STUDENT');
+
+  useEffect(() => {
+    getPreTestRecords(school.id).then(setRecords);
+  }, [school.id]);
   const [viewMode, setViewMode]       = useState<'table' | 'grid'>('table');
   const [showModal, setShowModal]     = useState(false);
   const [form, setForm]               = useState(EMPTY_FORM);
@@ -125,6 +131,7 @@ export default function PreTestsPage() {
       testCategory:  form.testCategory,
     };
     setRecords(prev => [newRecord, ...prev]);
+    savePreTestRecord(newRecord, school.id);
     setShowModal(false);
     setForm(EMPTY_FORM);
     if (form.startImmediately) {

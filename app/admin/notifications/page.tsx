@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { Bell, Send, CheckCircle, Smartphone, MessageSquare, AlertTriangle } from 'lucide-react';
-import { ADMIN_NOTIFICATIONS } from '../../lib/dummyData';
+import { getNotifications, saveNotification } from '../../lib/db/notifications';
+import { useSchool } from '../../context/SchoolContext';
 import type { AdminNotification, NotificationAudience, NotificationPriority } from '../../lib/types';
 
 const AUDIENCE_LABELS: Record<NotificationAudience, string> = {
@@ -32,13 +33,18 @@ const AUDIENCE_STYLES: Record<NotificationAudience, string> = {
 };
 
 export default function NotificationsPage() {
-  const [notifications, setNotifications] = useState<AdminNotification[]>(ADMIN_NOTIFICATIONS);
+  const { school } = useSchool();
+  const [notifications, setNotifications] = useState<AdminNotification[]>([]);
   const [audience, setAudience] = useState<NotificationAudience>('ALL_PARENTS');
   const [targetClass, setTargetClass] = useState('');
   const [title, setTitle] = useState('');
   const [message, setMessage] = useState('');
   const [priority, setPriority] = useState<NotificationPriority>('Normal');
   const [toast, setToast] = useState(false);
+
+  useEffect(() => {
+    getNotifications(school.id).then(setNotifications);
+  }, [school.id]);
 
   useEffect(() => {
     if (!toast) return;
@@ -64,6 +70,7 @@ export default function NotificationsPage() {
       status: 'Sent',
     };
     setNotifications(prev => [newNotif, ...prev]);
+    saveNotification(newNotif, school.id);
     setTitle('');
     setMessage('');
     setPriority('Normal');

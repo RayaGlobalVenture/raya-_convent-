@@ -55,6 +55,7 @@ const EMPTY_FORM: FormState = {
 export default function RegisterPage() {
   const { school } = useSchool();
   const [inquiryType, setInquiryType] = useState<InquiryType>('ADMISSION_INQUIRY');
+  const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitted, setSubmitted] = useState<AdmissionInquiry | null>(null);
@@ -76,11 +77,12 @@ export default function RegisterPage() {
     return Object.keys(e).length === 0;
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validate()) return;
+    setSubmitting(true);
 
-    const existing = getInquiries();
+    const existing = await getInquiries(school.id);
     const registrationId = `REG-2026-${String(100 + existing.length + 1).padStart(3, '0')}`;
 
     const today = new Date();
@@ -104,7 +106,8 @@ export default function RegisterPage() {
       docsVerified: false,
     };
 
-    saveInquiry(inquiry);
+    await saveInquiry(inquiry, school.id);
+    setSubmitting(false);
     setSubmitted(inquiry);
   }
 
@@ -303,10 +306,10 @@ export default function RegisterPage() {
             </Section>
           )}
 
-          <button type="submit"
-            className="w-full bg-blue-950 hover:bg-blue-900 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition shadow-md shadow-blue-950/20 text-sm">
+          <button type="submit" disabled={submitting}
+            className="w-full bg-blue-950 hover:bg-blue-900 disabled:opacity-60 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition shadow-md shadow-blue-950/20 text-sm">
             <CheckCircle className="w-4 h-4" />
-            {inquiryType === 'EXAM_REGISTRATION' ? 'Book Exam Slot' : 'Submit Registration'}
+            {submitting ? 'Saving…' : inquiryType === 'EXAM_REGISTRATION' ? 'Book Exam Slot' : 'Submit Registration'}
           </button>
 
           <p className="text-center text-xs text-slate-400">

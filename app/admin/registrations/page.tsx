@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Search, Phone, Globe, Users, CalendarDays, X } from 'lucide-react';
 import { getInquiries } from '../../lib/inquiryStore';
+import { useSchool } from '../../context/SchoolContext';
 import type { AdmissionInquiry, InquiryStage } from '../../lib/types';
 
 type FilterType = 'ALL' | 'EXAM' | 'INQUIRY' | 'HIGH_INTEREST';
@@ -37,14 +38,15 @@ const INTEREST_STYLE: Record<string, string> = {
 };
 
 export default function AllRegistrationsPage() {
+  const { school } = useSchool();
   const [all, setAll] = useState<AdmissionInquiry[]>([]);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<FilterType>('ALL');
   const [stageFilter, setStageFilter] = useState<InquiryStage | 'ALL'>('ALL');
 
   useEffect(() => {
-    setAll(getInquiries());
-  }, []);
+    getInquiries(school.id).then(setAll);
+  }, [school.id]);
 
   const filtered = useMemo(() => {
     let list = [...all];

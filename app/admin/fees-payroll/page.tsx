@@ -4,8 +4,9 @@ import { useState, useEffect } from 'react';
 import { IndianRupee, Users, TrendingDown, TrendingUp, Lock, Search, Bell } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../lib/AuthContext';
+import { useSchool } from '../../context/SchoolContext';
 import StatusCard from '../../components/StatusCard';
-import { STUDENT_FEES, STAFF_SALARIES } from '../../lib/dummyData';
+import { getStudentFees, getStaffSalaries, updateFeeStatus, updateSalaryStatus } from '../../lib/db/fees';
 import type { StudentFeeRow, StaffSalaryRow } from '../../lib/types';
 
 type FeeFilter = 'All' | 'PAID' | 'PENDING';
@@ -64,15 +65,23 @@ function ProgressBar({ collected, total, collectedLabel, pendingLabel }: {
   );
 }
 
-const CLASS_OPTIONS = ['All', ...Array.from(new Set(STUDENT_FEES.map(r => r.className)))];
+const CLASS_OPTIONS = ['All', 'Class 1-A', 'Class 2-A', 'Class 3-A'];
 
 export default function FeesPayrollPage() {
   const { currentUser } = useAuth();
+  const { school } = useSchool();
   const [tab, setTab] = useState<'fees' | 'salaries'>('fees');
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<FeeFilter>('All');
   const [classFilter, setClassFilter] = useState('All');
   const [reminderToast, setReminderToast] = useState<string | null>(null);
+  const [studentFees, setStudentFees] = useState<StudentFeeRow[]>([]);
+  const [staffSalaries, setStaffSalaries] = useState<StaffSalaryRow[]>([]);
+
+  useEffect(() => {
+    getStudentFees(school.id).then(setStudentFees);
+    getStaffSalaries(school.id).then(setStaffSalaries);
+  }, [school.id]);
 
   useEffect(() => {
     if (!reminderToast) return;
@@ -85,23 +94,23 @@ export default function FeesPayrollPage() {
   }
 
   // ── Student Fees ──────────────────────────────────────────────
-  const filteredFees: StudentFeeRow[] = STUDENT_FEES
+  const filteredFees: StudentFeeRow[] = studentFees
     .filter(r => classFilter === 'All' || r.className === classFilter)
     .filter(r => r.studentName.toLowerCase().includes(search.toLowerCase()))
     .filter(r => filter === 'All' ? true : r.status === filter);
 
-  const totalFees     = STUDENT_FEES.reduce((s, r) => s + r.totalFees, 0);
-  const collectedFees = STUDENT_FEES.reduce((s, r) => s + (r.totalFees - r.pendingAmount), 0);
-  const pendingFees   = STUDENT_FEES.reduce((s, r) => s + r.pendingAmount, 0);
+  const totalFees     = studentFees.reduce((s, r) => s + r.totalFees, 0);
+  const collectedFees = studentFees.reduce((s, r) => s + (r.totalFees - r.pendingAmount), 0);
+  const pendingFees   = studentFees.reduce((s, r) => s + r.pendingAmount, 0);
 
   // ── Staff Salaries ────────────────────────────────────────────
-  const filteredSalaries: StaffSalaryRow[] = STAFF_SALARIES
+  const filteredSalaries: StaffSalaryRow[] = staffSalaries
     .filter(r => r.staffName.toLowerCase().includes(search.toLowerCase()))
     .filter(r => filter === 'All' ? true : r.status === filter);
 
-  const totalSalaries   = STAFF_SALARIES.reduce((s, r) => s + r.monthlySalary, 0);
-  const paidSalaries    = STAFF_SALARIES.filter(r => r.status === 'PAID').reduce((s, r) => s + r.monthlySalary, 0);
-  const pendingSalaries = STAFF_SALARIES.filter(r => r.status === 'PENDING').reduce((s, r) => s + r.monthlySalary, 0);
+  const totalSalaries   = staffSalaries.reduce((s, r) => s + r.monthlySalary, 0);
+  const paidSalaries    = staffSalaries.filter(r => r.status === 'PAID').reduce((s, r) => s + r.monthlySalary, 0);
+  const pendingSalaries = staffSalaries.filter(r => r.status === 'PENDING').reduce((s, r) => s + r.monthlySalary, 0);
 
   return (
     <div className="p-5 md:p-8 space-y-6">
@@ -132,7 +141,7 @@ export default function FeesPayrollPage() {
         <>
           {/* KPI Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <StatusCard icon={Users}        label="Total Students" value={String(STUDENT_FEES.length)} variant="blue"  />
+            <StatusCard icon={Users}        label="Total Students" value={String(studentFees.length)} variant="blue"  />
             <StatusCard icon={IndianRupee}  label="Total Fees"     value={inr(totalFees)}              variant="blue"  />
             <StatusCard icon={TrendingUp}   label="Collected"      value={inr(collectedFees)}          variant="green" />
             <StatusCard icon={TrendingDown} label="Pending"        value={inr(pendingFees)}            variant="red"   />
@@ -236,7 +245,7 @@ export default function FeesPayrollPage() {
         <>
           {/* KPI Cards */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <StatusCard icon={Users}        label="Total Staff"   value={String(STAFF_SALARIES.length)} variant="blue"  />
+            <StatusCard icon={Users}        label="Total Staff"   value={String(staffSalaries.length)} variant="blue"  />
             <StatusCard icon={IndianRupee}  label="Total Payroll" value={inr(totalSalaries)}            variant="blue"  />
             <StatusCard icon={TrendingUp}   label="Paid"          value={inr(paidSalaries)}             variant="green" />
             <StatusCard icon={TrendingDown} label="Pending"       value={inr(pendingSalaries)}          variant="red"   />

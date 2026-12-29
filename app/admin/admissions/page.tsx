@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { Phone, Globe, Users, ArrowRight, CheckCircle, UserPlus } from 'lucide-react';
-import { ADMISSION_INQUIRIES } from '../../lib/dummyData';
 import { getInquiries } from '../../lib/inquiryStore';
+import { updateInquiryStage } from '../../lib/db/inquiries';
+import { useSchool } from '../../context/SchoolContext';
 import type { AdmissionInquiry, InquiryStage } from '../../lib/types';
 
 type FilterPill = 'ALL' | 'EXAM' | 'HIGH_INTEREST';
@@ -27,20 +28,27 @@ const SOURCE_ICON: Record<string, React.ReactNode> = {
 };
 
 export default function AdmissionsBoard() {
-  const [inquiries, setInquiries] = useState<AdmissionInquiry[]>(ADMISSION_INQUIRIES);
+  const { school } = useSchool();
+  const [inquiries, setInquiries] = useState<AdmissionInquiry[]>([]);
   const [enrolledIds, setEnrolledIds] = useState<Set<string>>(new Set());
   const [filter, setFilter] = useState<FilterPill>('ALL');
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setInquiries(getInquiries());
-  }, []);
+    getInquiries(school.id).then(data => {
+      setInquiries(data);
+      setLoading(false);
+    });
+  }, [school.id]);
 
   function moveForward(id: string) {
     setInquiries(prev => prev.map(inq => {
       if (inq.id !== id) return inq;
       const idx = STAGE_ORDER.indexOf(inq.stage);
       if (idx >= STAGE_ORDER.length - 1) return inq;
-      return { ...inq, stage: STAGE_ORDER[idx + 1] };
+      const nextStage = STAGE_ORDER[idx + 1];
+      updateInquiryStage(id, nextStage);
+      return { ...inq, stage: nextStage };
     }));
   }
 
@@ -64,13 +72,21 @@ export default function AdmissionsBoard() {
     enrolled: inquiries.filter(i => i.stage === 'ENROLLED').length,
   };
 
+  if (loading) {
+    return (
+      <div className="p-8 flex items-center justify-center min-h-[40vh]">
+        <p className="text-slate-400 text-sm animate-pulse">Loading inquiries…</p>
+      </div>
+    );
+  }
+
   return (
     <div className="p-5 md:p-8 space-y-6">
 
       {/* Header */}
       <div>
         <h1 className="text-xl font-bold text-slate-800">Admissions CRM — Inquiry Pipeline</h1>
-        <p className="text-sm text-slate-500 mt-0.5">Academic Year 2026 – 2027 · Sister Mary</p>
+        <p className="text-sm text-slate-500 mt-0.5">Academic Year 2026 – 2027 · {school.shortName}</p>
       </div>
 
       {/* Stats Bar */}
