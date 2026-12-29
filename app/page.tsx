@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import CampusBuddy from './components/CampusBuddy';
+import { useSchool } from './context/SchoolContext';
 import {
   School, Shield, ClipboardCheck, QrCode, IndianRupee,
   BookOpen, Trophy, Users, Star, ArrowRight, Phone, Mail, MapPin,
@@ -58,14 +59,16 @@ const ROLES = [
   },
 ];
 
-const STATS = [
-  { value: '500+', label: 'Students Enrolled' },
-  { value: '30+',  label: 'Teaching Staff'    },
-  { value: 'Nursery–5', label: 'Classes Offered' },
-  { value: '4',    label: 'House Teams'       },
-];
-
 export default function LandingPage() {
+  const { school, schools, setActiveSchool } = useSchool();
+
+  const STATS = [
+    { value: school.stats.studentsEnrolled, label: 'Students Enrolled' },
+    { value: school.stats.teachingStaff,    label: 'Teaching Staff'    },
+    { value: school.stats.classesOffered,   label: 'Classes Offered'   },
+    { value: school.stats.houseTeams,       label: 'House Teams'       },
+  ];
+
   return (
     <div className="min-h-screen bg-white font-sans">
 
@@ -77,16 +80,33 @@ export default function LandingPage() {
               <School className="w-4 h-4" />
             </div>
             <span className="font-bold text-blue-950 text-sm leading-tight">
-              St. Mary&apos;s Convent<br />
-              <span className="font-normal text-xs text-slate-500">& Primary School</span>
+              {school.shortName}<br />
+              <span className="font-normal text-xs text-slate-500">{school.shortSubtitle}</span>
             </span>
           </div>
           <div className="flex items-center gap-3">
             <a href="#features" className="hidden sm:block text-sm text-slate-600 hover:text-blue-950 transition">Features</a>
             <a href="#roles"    className="hidden sm:block text-sm text-slate-600 hover:text-blue-950 transition">Who it&apos;s for</a>
+            {/* Demo school picker — public landing page only */}
+            <div className="hidden sm:flex items-center gap-1.5 border border-slate-200 rounded-xl px-3 py-1.5 bg-white hover:border-slate-300 transition">
+              <School className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+              <select
+                value={school.id}
+                onChange={e => setActiveSchool(e.target.value)}
+                className="text-xs font-medium text-slate-700 bg-transparent outline-none cursor-pointer max-w-[120px]">
+                {schools.map(s => (
+                  <option key={s.id} value={s.id}>{s.shortName}</option>
+                ))}
+              </select>
+            </div>
+
             <Link href="/register"
               className="hidden sm:flex border border-blue-950 text-blue-950 hover:bg-blue-50 text-sm font-medium px-4 py-2 rounded-xl transition items-center gap-1.5">
               Register / Entrance Exam
+            </Link>
+            <Link href="/onboarding"
+              className="hidden sm:flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-blue-950 text-sm font-semibold px-4 py-2 rounded-xl transition">
+              + Add Your School
             </Link>
             <Link href="/login"
               className="bg-blue-950 hover:bg-blue-900 text-white text-sm font-semibold px-4 py-2 rounded-xl transition flex items-center gap-1.5">
@@ -108,7 +128,7 @@ export default function LandingPage() {
             {/* ── Left column — text ── */}
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full mb-6">
-                <Star className="w-3 h-3" /> Est. 1998 · &quot;Light to Enlighten&quot;
+                <Star className="w-3 h-3" /> Est. {school.estYear} · &quot;{school.tagline}&quot;
               </span>
 
               <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
@@ -117,7 +137,7 @@ export default function LandingPage() {
               </h1>
 
               <p className="text-blue-200 text-lg leading-relaxed mb-8 max-w-xl">
-                St. Mary&apos;s Convent CRM brings admissions, attendance, fees, and parent communication
+                {school.shortName} CRM brings admissions, attendance, fees, and parent communication
                 into one clean portal — built for Nursery to Class&nbsp;5.
               </p>
 
@@ -157,7 +177,7 @@ export default function LandingPage() {
                 <div className="relative">
                   <Image
                     src="/hero-school.png"
-                    alt="St. Mary's Convent — classroom scene with teacher and students"
+                    alt={`${school.name} — classroom scene with teacher and students`}
                     width={560}
                     height={460}
                     className="w-full h-auto"
@@ -255,7 +275,7 @@ export default function LandingPage() {
               <h2 className="text-3xl font-bold text-blue-950 mb-3">Finance &amp; Fee Management</h2>
               <p className="text-slate-600 max-w-2xl text-sm leading-relaxed">
                 Complete digital fee collection, automated billing, and transparent staff payroll
-                tailored for St. Mary&apos;s Convent &amp; Primary School.
+                tailored for {school.name}.
               </p>
             </div>
             <Link href="/admin/fees-payroll">
@@ -431,14 +451,14 @@ export default function LandingPage() {
             <div className="border-b border-white/10 pb-6">
               <p className="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Phone Number</p>
               <span className="flex items-center gap-2 text-sm">
-                <Phone className="w-4 h-4 text-amber-400" /> +91 90000 11111
+                <Phone className="w-4 h-4 text-amber-400" /> {school.contact.phone}
               </span>
             </div>
 
             <div className="border-b border-white/10 pb-6">
               <p className="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Email</p>
               <span className="flex items-center gap-2 text-sm">
-                <Mail className="w-4 h-4 text-amber-400" /> admin@stmarys.edu.in
+                <Mail className="w-4 h-4 text-amber-400" /> {school.contact.email}
               </span>
             </div>
 
@@ -446,7 +466,7 @@ export default function LandingPage() {
               <p className="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Address</p>
               <span className="flex items-start gap-2 text-sm leading-relaxed">
                 <MapPin className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
-                Sector 12, New Delhi — 110001
+                {school.contact.address}
               </span>
             </div>
           </div>
@@ -454,14 +474,14 @@ export default function LandingPage() {
           {/* Right — Google Maps embed */}
           <div className="h-96 lg:h-auto" style={{ minHeight: '380px' }}>
             <iframe
-              src="https://maps.google.com/maps?q=Sector+12,+New+Delhi,+Delhi&output=embed"
+              src={`https://maps.google.com/maps?q=${school.contact.mapsQuery}&output=embed`}
               width="100%"
               height="100%"
               style={{ border: 0, display: 'block', minHeight: '380px' }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="St. Mary's Convent School Location"
+              title={`${school.name} Location`}
             />
           </div>
 
@@ -476,18 +496,18 @@ export default function LandingPage() {
               <School className="w-5 h-5" />
             </div>
             <div>
-              <p className="font-bold text-sm">St. Mary&apos;s Convent &amp; Primary School</p>
-              <p className="text-xs text-blue-300">&quot;Light to Enlighten&quot; · Est. 1998</p>
+              <p className="font-bold text-sm">{school.name}</p>
+              <p className="text-xs text-blue-300">&quot;{school.tagline}&quot; · Est. {school.estYear}</p>
             </div>
           </div>
 
           <div className="flex flex-col gap-2 text-xs text-blue-300">
-            <span className="flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> +91 90000 11111</span>
-            <span className="flex items-center gap-2"><Mail  className="w-3.5 h-3.5" /> admin@stmarys.edu.in</span>
-            <span className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5" /> Sector 12, New Delhi — 110001</span>
+            <span className="flex items-center gap-2"><Phone className="w-3.5 h-3.5" /> {school.contact.phone}</span>
+            <span className="flex items-center gap-2"><Mail  className="w-3.5 h-3.5" /> {school.contact.email}</span>
+            <span className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5" /> {school.contact.address}</span>
           </div>
 
-          <p className="text-xs text-blue-400">© 2026 St. Mary&apos;s Convent School. All rights reserved.</p>
+          <p className="text-xs text-blue-400">© 2026 {school.name}. All rights reserved.</p>
         </div>
       </footer>
 

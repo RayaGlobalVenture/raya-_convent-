@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { School, Home, ClipboardList, Users, IndianRupee, QrCode, LogOut, Bell, ClipboardCheck } from 'lucide-react';
 import { useAuth } from '../lib/AuthContext';
+import { useSchool } from '../context/SchoolContext';
 import type { Role } from '../lib/types';
 
 const NAV_ITEMS: Record<Role, { href: string; label: string; icon: React.ElementType }[]> = {
@@ -29,6 +30,7 @@ const NAV_ITEMS: Record<Role, { href: string; label: string; icon: React.Element
 
 export default function Sidebar({ role }: { role: Role }) {
   const { currentUser, logout } = useAuth();
+  const { school } = useSchool();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -40,15 +42,19 @@ export default function Sidebar({ role }: { role: Role }) {
   }
 
   return (
-    <aside className="hidden md:flex flex-col w-56 bg-blue-950 text-white min-h-screen flex-shrink-0">
+    <aside className="hidden md:flex flex-col w-56 text-white min-h-screen flex-shrink-0"
+      style={{ background: school.branding.primaryColor }}>
       {/* Logo */}
-      <div className="p-5 border-b border-blue-900 flex items-center gap-3">
-        <div className="w-9 h-9 bg-amber-400 text-blue-950 rounded-full flex items-center justify-center flex-shrink-0">
-          <School className="w-5 h-5" />
+      <div className="p-5 border-b border-white/10 flex items-center gap-3">
+        <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden"
+          style={{ background: school.branding.accentColor, color: school.branding.primaryColor }}>
+          {school.logoBase64
+            ? <img src={school.logoBase64} alt="logo" className="w-9 h-9 object-cover" />
+            : <School className="w-5 h-5" />}
         </div>
         <div className="min-w-0">
-          <p className="text-xs font-bold leading-tight">St. Mary&apos;s</p>
-          <p className="text-xs text-blue-300">Convent School</p>
+          <p className="text-xs font-bold leading-tight truncate">{school.shortName}</p>
+          <p className="text-xs text-white/50 truncate">{school.shortSubtitle}</p>
         </div>
       </div>
 
@@ -59,7 +65,7 @@ export default function Sidebar({ role }: { role: Role }) {
           return (
             <Link key={label} href={href}
               className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition ${
-                active ? 'bg-white/10 text-white' : 'text-blue-200 hover:bg-white/5 hover:text-white'
+                active ? 'bg-white/10 text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'
               }`}>
               <Icon className="w-4 h-4 flex-shrink-0" />
               {label}
@@ -69,9 +75,9 @@ export default function Sidebar({ role }: { role: Role }) {
       </nav>
 
       {/* User + Logout */}
-      <div className="p-4 border-t border-blue-900">
+      <div className="p-4 border-t border-white/10">
         {currentUser && (
-          <p className="text-xs text-blue-300 mb-3 truncate">{currentUser.name}</p>
+          <p className="text-xs text-white/50 mb-3 truncate">{currentUser.name}</p>
         )}
         <button onClick={handleLogout}
           className="flex items-center gap-2 text-xs text-red-300 hover:text-red-200 transition w-full">

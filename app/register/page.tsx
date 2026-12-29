@@ -7,7 +7,9 @@ import {
   BookOpen, CheckCircle, CalendarDays, ClipboardList,
 } from 'lucide-react';
 import { getInquiries, saveInquiry } from '../lib/inquiryStore';
+import { useSchool } from '../context/SchoolContext';
 import type { AdmissionInquiry } from '../lib/types';
+import type { SchoolConfig } from '../lib/schoolConfig';
 
 type InquiryType = 'ADMISSION_INQUIRY' | 'EXAM_REGISTRATION';
 type InterestLevel = 'HIGH' | 'MEDIUM' | 'EXPLORING';
@@ -51,6 +53,7 @@ const EMPTY_FORM: FormState = {
 };
 
 export default function RegisterPage() {
+  const { school } = useSchool();
   const [inquiryType, setInquiryType] = useState<InquiryType>('ADMISSION_INQUIRY');
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
@@ -115,7 +118,7 @@ export default function RegisterPage() {
   if (submitted) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col">
-        <Header />
+        <Header school={school} />
         <div className="flex-1 flex items-center justify-center p-6">
           <div className="bg-white border border-slate-200 rounded-2xl shadow-lg p-8 max-w-md w-full text-center space-y-5">
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
@@ -166,14 +169,14 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      <Header />
+      <Header school={school} />
 
       <div className="flex-1 max-w-2xl mx-auto w-full px-5 py-8">
 
         {/* Page title */}
         <div className="mb-6">
           <h2 className="text-xl font-bold text-slate-800">Student Registration</h2>
-          <p className="text-sm text-slate-500 mt-0.5">Academic Year 2026 – 2027 · St. Mary&apos;s Convent &amp; Primary School</p>
+          <p className="text-sm text-slate-500 mt-0.5">Academic Year 2026 – 2027 · {school.name}</p>
         </div>
 
         {/* Type Toggle */}
@@ -292,7 +295,7 @@ export default function RegisterPage() {
                       onChange={() => set('examDate', d)} className="accent-blue-950" />
                     <div>
                       <p className="text-sm font-semibold text-slate-800">{d}</p>
-                      <p className="text-xs text-slate-500">9:00 AM – 12:00 PM · St. Mary&apos;s Main Hall</p>
+                      <p className="text-xs text-slate-500">9:00 AM – 12:00 PM · {school.examHallLabel}</p>
                     </div>
                   </label>
                 ))}
@@ -316,19 +319,23 @@ export default function RegisterPage() {
   );
 }
 
-function Header() {
+function Header({ school }: { school: SchoolConfig }) {
   return (
-    <div className="bg-blue-950 text-white px-5 py-4 flex items-center gap-4 shadow-md">
-      <Link href="/" className="text-blue-300 hover:text-white text-sm flex items-center gap-1.5 transition flex-shrink-0">
+    <div className="text-white px-5 py-4 flex items-center gap-4 shadow-md"
+      style={{ background: school.branding.primaryColor }}>
+      <Link href="/" className="text-white/60 hover:text-white text-sm flex items-center gap-1.5 transition flex-shrink-0">
         <ArrowLeft className="w-4 h-4" /> Back to Home
       </Link>
       <div className="flex items-center gap-2.5 ml-auto mr-auto">
-        <div className="w-8 h-8 bg-amber-400 text-blue-950 rounded-full flex items-center justify-center flex-shrink-0">
-          <School className="w-4 h-4" />
+        <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden"
+          style={{ background: school.branding.accentColor, color: school.branding.primaryColor }}>
+          {school.logoBase64
+            ? <img src={school.logoBase64} alt="logo" className="w-8 h-8 object-cover" />
+            : <School className="w-4 h-4" />}
         </div>
         <div className="leading-tight">
-          <p className="text-sm font-bold">St. Mary&apos;s Convent &amp; Primary School</p>
-          <p className="text-xs text-blue-300">&quot;Light to Enlighten&quot; · Est. 1998</p>
+          <p className="text-sm font-bold">{school.name}</p>
+          <p className="text-xs text-white/50">&quot;{school.tagline}&quot; · Est. {school.estYear}</p>
         </div>
       </div>
       <div className="w-24 flex-shrink-0" />

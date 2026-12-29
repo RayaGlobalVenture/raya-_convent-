@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { School, User, BookOpen, ShieldCheck, Eye, EyeOff, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../lib/AuthContext';
+import { useSchool } from '../context/SchoolContext';
 import { DEMO_USERS } from '../lib/dummyData';
 import type { Role } from '../lib/types';
 
@@ -19,6 +20,7 @@ const ROLE_ROUTES: Record<Role, string> = {
 
 export default function LoginPage() {
   const { login } = useAuth();
+  const { school } = useSchool();
   const router = useRouter();
 
   const [role, setRole]                 = useState<Role>('PARENT');
@@ -68,8 +70,8 @@ export default function LoginPage() {
           <div className="w-12 h-12 bg-amber-400 text-blue-950 rounded-full flex items-center justify-center mx-auto mb-3">
             <School className="w-7 h-7" />
           </div>
-          <h1 className="text-lg font-bold tracking-wide">ST. MARY&apos;S CONVENT &amp; PRIMARY SCHOOL</h1>
-          <p className="text-xs text-blue-200 mt-1">&quot;Light to Enlighten&quot; · Est. 1998</p>
+          <h1 className="text-lg font-bold tracking-wide">{school.name.toUpperCase()}</h1>
+          <p className="text-xs text-blue-200 mt-1">&quot;{school.tagline}&quot; · Est. {school.estYear}</p>
         </div>
 
         <div className="p-6 space-y-5">
