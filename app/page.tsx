@@ -2,8 +2,11 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { Suspense, useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import CampusBuddy from './components/CampusBuddy';
 import { useSchool } from './context/SchoolContext';
+import { useAuth } from './lib/AuthContext';
 import {
   School, Shield, ClipboardCheck, QrCode, IndianRupee,
   BookOpen, Trophy, Users, Star, ArrowRight, Phone, Mail, MapPin,
@@ -59,8 +62,41 @@ const ROLES = [
   },
 ];
 
+function SchoolCreatedBanner() {
+  const params = useSearchParams();
+  const [visible, setVisible] = useState(false);
+  const phone = params.get('phone') ?? '';
+
+  useEffect(() => {
+    if (params.get('schoolCreated') === '1' && phone) setVisible(true);
+  }, [params, phone]);
+
+  if (!visible) return null;
+
+  return (
+    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-lg px-4">
+      <div className="bg-green-50 border border-green-300 rounded-2xl shadow-lg px-5 py-4 flex items-start gap-3">
+        <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 text-green-700 font-bold text-sm">✓</div>
+        <div className="flex-1 min-w-0">
+          <p className="text-sm font-bold text-green-900">School added! Admin account created.</p>
+          <p className="text-xs text-green-700 mt-0.5">
+            Login at <span className="font-semibold">/login → Admin</span> using:
+          </p>
+          <p className="text-xs text-green-800 mt-1">
+            Phone: <span className="font-mono font-semibold">{phone}</span> &nbsp;·&nbsp;
+            Password: <span className="font-mono font-semibold">{phone}</span>
+          </p>
+        </div>
+        <button onClick={() => setVisible(false)}
+          className="text-green-500 hover:text-green-800 text-lg leading-none flex-shrink-0">×</button>
+      </div>
+    </div>
+  );
+}
+
 export default function LandingPage() {
   const { school, schools, setActiveSchool } = useSchool();
+  const { currentUser } = useAuth();
 
   const STATS = [
     { value: school.stats.studentsEnrolled, label: 'Students Enrolled' },
@@ -71,6 +107,10 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-white font-sans">
+
+      <Suspense fallback={null}>
+        <SchoolCreatedBanner />
+      </Suspense>
 
       {/* ── NAV ── */}
       <nav className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-100 shadow-sm">
@@ -87,18 +127,20 @@ export default function LandingPage() {
           <div className="flex items-center gap-3">
             <a href="#features" className="hidden sm:block text-sm text-slate-600 hover:text-blue-950 transition">Features</a>
             <a href="#roles"    className="hidden sm:block text-sm text-slate-600 hover:text-blue-950 transition">Who it&apos;s for</a>
-            {/* Demo school picker — public landing page only */}
-            <div className="hidden sm:flex items-center gap-1.5 border border-slate-200 rounded-xl px-3 py-1.5 bg-white hover:border-slate-300 transition">
-              <School className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-              <select
-                value={school.id}
-                onChange={e => setActiveSchool(e.target.value)}
-                className="text-xs font-medium text-slate-700 bg-transparent outline-none cursor-pointer max-w-[120px]">
-                {schools.map(s => (
-                  <option key={s.id} value={s.id}>{s.shortName}</option>
-                ))}
-              </select>
-            </div>
+            {/* School picker — hidden for logged-in school admins */}
+            {!currentUser?.schoolId && (
+              <div className="hidden sm:flex items-center gap-1.5 border border-slate-200 rounded-xl px-3 py-1.5 bg-white hover:border-slate-300 transition">
+                <School className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                <select
+                  value={school.id}
+                  onChange={e => setActiveSchool(e.target.value)}
+                  className="text-xs font-medium text-slate-700 bg-transparent outline-none cursor-pointer max-w-[120px]">
+                  {schools.map(s => (
+                    <option key={s.id} value={s.id}>{s.shortName}</option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <Link href="/register"
               className="hidden sm:flex border border-blue-950 text-blue-950 hover:bg-blue-50 text-sm font-medium px-4 py-2 rounded-xl transition items-center gap-1.5">

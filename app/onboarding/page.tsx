@@ -121,7 +121,7 @@ export default function OnboardingPage() {
 
     addSchool(config);
     setActiveSchool(config.id);
-    router.push('/');
+    router.push(`/?schoolCreated=1&phone=${encodeURIComponent(config.contact.phone)}`);
   }
 
   return (

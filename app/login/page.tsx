@@ -7,6 +7,7 @@ import { School, User, BookOpen, ShieldCheck, Eye, EyeOff, ArrowRight, ArrowLeft
 import { useAuth } from '../lib/AuthContext';
 import { useSchool } from '../context/SchoolContext';
 import { DEMO_USERS } from '../lib/dummyData';
+import { loginUser } from '../lib/db/users';
 import type { Role } from '../lib/types';
 
 type Step = 1 | 2;
@@ -20,7 +21,7 @@ const ROLE_ROUTES: Record<Role, string> = {
 
 export default function LoginPage() {
   const { login } = useAuth();
-  const { school } = useSchool();
+  const { school, setActiveSchool } = useSchool();
   const router = useRouter();
 
   const [role, setRole]                 = useState<Role>('PARENT');
@@ -31,6 +32,7 @@ export default function LoginPage() {
   const [useOtp, setUseOtp]             = useState(false);
   const [otp, setOtp]                   = useState('');
   const [error, setError]               = useState('');
+  const [loading, setLoading]           = useState(false);
 
   function switchRole(r: Role) {
     setRole(r);
@@ -45,13 +47,24 @@ export default function LoginPage() {
     setStep(2);
   }
 
-  function handleSignIn(e: React.FormEvent) {
+  async function handleSignIn(e: React.FormEvent) {
     e.preventDefault();
     if (!useOtp && !password.trim()) { setError('Please enter your password.'); return; }
     if (useOtp && otp.length !== 4)  { setError('Please enter the 4-digit SMS OTP.'); return; }
     setError('');
-    login(DEMO_USERS[role]);
-    router.push(ROLE_ROUTES[role]);
+
+    if (role === 'ADMIN') {
+      setLoading(true);
+      const user = await loginUser(identifier, password, 'ADMIN');
+      setLoading(false);
+      if (!user) { setError('Wrong phone number or password.'); return; }
+      login(user);
+      if (user.schoolId) setActiveSchool(user.schoolId);
+      router.push(ROLE_ROUTES['ADMIN']);
+    } else {
+      login(DEMO_USERS[role]);
+      router.push(ROLE_ROUTES[role]);
+    }
   }
 
   function quickLogin(r: Role) {
@@ -121,8 +134,8 @@ export default function LoginPage() {
               {/* Demo Quick Login */}
               <div className="border-t border-slate-100 pt-4">
                 <p className="text-xs text-slate-400 text-center mb-3">— Demo quick login —</p>
-                <div className="grid grid-cols-3 gap-2">
-                  {(['PARENT', 'TEACHER', 'ADMIN'] as Role[]).map(r => (
+                <div className="grid grid-cols-2 gap-2">
+                  {(['PARENT', 'TEACHER'] as Role[]).map(r => (
                     <button key={r} type="button" onClick={() => quickLogin(r)}
                       className="py-1.5 text-xs font-medium border border-blue-200 text-blue-800 rounded-lg hover:bg-blue-50 transition">
                       {r.charAt(0) + r.slice(1).toLowerCase()}
@@ -151,8 +164,14 @@ export default function LoginPage() {
 
               {/* Greeting Card */}
               <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
-                <p className="font-bold text-blue-950">{user.name}</p>
-                <p className="text-xs text-slate-600 mt-0.5">{user.subtitle}</p>
+                <p className="font-bold text-blue-950">
+                  {role === 'ADMIN' ? 'Admin Portal' : user.name}
+                </p>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  {role === 'ADMIN'
+                    ? 'Enter your registered phone number and password.'
+                    : user.subtitle}
+                </p>
               </div>
 
               {!useOtp ? (
@@ -193,9 +212,9 @@ export default function LoginPage() {
 
               {error && <p className="text-xs text-red-600 font-medium">{error}</p>}
 
-              <button type="submit"
-                className="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold py-2.5 rounded-xl transition">
-                Sign In
+              <button type="submit" disabled={loading}
+                className="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold py-2.5 rounded-xl transition disabled:opacity-60">
+                {loading ? 'Signing in…' : 'Sign In'}
               </button>
 
               <div className="flex items-center gap-3">

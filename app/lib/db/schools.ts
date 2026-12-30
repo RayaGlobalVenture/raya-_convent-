@@ -67,5 +67,17 @@ export async function saveSchool(config: SchoolConfig): Promise<void> {
       house_teams:       config.stats.houseTeams,
       exam_hall_label:   config.examHallLabel,
     }, { onConflict: 'id' });
+
+    // create an admin account for this school (default password = phone number)
+    await supabase.from('users').upsert({
+      id:        `admin-${config.id}`,
+      name:      `Admin — ${config.shortName}`,
+      role:      'ADMIN',
+      phone:     config.contact.phone,
+      email:     config.contact.email,
+      subtitle:  `Principal · ${config.name}`,
+      school_id: config.id,
+      password:  config.contact.phone,
+    }, { onConflict: 'id' });
   } catch { /* silent fail */ }
 }

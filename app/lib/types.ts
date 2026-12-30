@@ -11,6 +11,7 @@ export interface User {
   phone: string;
   email: string;
   subtitle: string;
+  schoolId?: string;
 }
 
 export interface Student {

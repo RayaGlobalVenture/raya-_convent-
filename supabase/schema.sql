@@ -244,3 +244,9 @@ create table if not exists schools (
 );
 
 alter table schools disable row level security;
+
+-- ── USERS TABLE MIGRATION ─────────────────────────────────────
+-- Run after the schools table exists
+alter table users add column if not exists school_id text references schools(id);
+alter table users add column if not exists password  text;
+alter table users disable row level security;
