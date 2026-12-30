@@ -219,3 +219,28 @@ insert into staff_salaries values
   ('sal-04','Mr. Rahul Bose','PE Teacher',28000,'1 Dec 2026','PAID'),
   ('sal-05','Mrs. Kamla Devi','Office Administrator',22000,'Pending','PENDING')
 on conflict (id) do nothing;
+
+-- ── SCHOOLS ──────────────────────────────────────────────────
+create table if not exists schools (
+  id                text primary key,
+  name              text not null,
+  short_name        text not null,
+  short_subtitle    text not null,
+  tagline           text not null,
+  est_year          int  not null,
+  logo_base64       text,
+  phone             text not null,
+  email             text not null,
+  address           text not null,
+  maps_query        text,
+  primary_color     text not null default '#1e3a5f',
+  accent_color      text not null default '#f59e0b',
+  students_enrolled text not null default '500+',
+  teaching_staff    text not null default '30+',
+  classes_offered   text not null default 'Nursery–5',
+  house_teams       text not null default '4',
+  exam_hall_label   text not null,
+  created_at        timestamptz default now()
+);
+
+alter table schools disable row level security;
