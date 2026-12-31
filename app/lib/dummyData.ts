@@ -23,7 +23,7 @@ export const DEMO_USERS: Record<string, User> = {
     id: 'u-03',
     name: 'Sister Mary',
     role: 'ADMIN',
-    phone: '90000 11111',
+    phone: '8766825119',
     email: 'admin@stmarys.edu.in',
     subtitle: 'Principal & Admissions Admin · St. Mary\'s',
   },
@@ -66,6 +66,29 @@ export const FEE_RECORD: FeeRecord = {
   status: 'PAID',
   receiptNo: 'STM-RCP-2026-0041',
   paidDate: '5 April 2026',
+};
+
+export const FEE_RECEIPT_DETAILS = {
+  receiptNo:    'STM-RCP-2026-0041',
+  paidDate:     '5 April 2026',
+  academicYear: '2026 – 2027',
+  term:         'Term 1 (April – June 2026)',
+  studentName:  'Aarav Sharma',
+  admissionNo:  'STM-2026-001',
+  className:    'Class 1-A',
+  rollNo:       '04',
+  parentName:   'Mrs. Anjali Sharma',
+  items: [
+    { label: 'Tuition Fee',           amount: 12000 },
+    { label: 'Transport Fee',         amount: 2000  },
+    { label: 'Activity & Sports Fee', amount: 500   },
+    { label: 'Library Fee',           amount: 300   },
+    { label: 'Miscellaneous',         amount: 200   },
+  ],
+  total:       15000,
+  paymentMode: 'Online Transfer',
+  approvedBy:  'Mr. Joseph Thomas',
+  approverRole: 'School Accountant',
 };
 
 export const ADMISSION_INQUIRIES: AdmissionInquiry[] = [

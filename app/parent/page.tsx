@@ -5,6 +5,7 @@ import { CheckCircle, IndianRupee, Bus, Trophy, QrCode, FileText, Calendar } fro
 import StatusCard from '../components/StatusCard';
 import GatePassModal from '../components/GatePassModal';
 import LeaveModal from '../components/LeaveModal';
+import FeeReceiptModal from '../components/FeeReceiptModal';
 import { LITTLE_STEPS_LOGS, FEE_RECORD } from '../lib/dummyData';
 
 const HOUSE_COLORS: Record<string, string> = {
@@ -15,8 +16,9 @@ const HOUSE_COLORS: Record<string, string> = {
 };
 
 export default function ParentDashboard() {
-  const [showGatePass, setShowGatePass]   = useState(false);
-  const [showLeaveModal, setShowLeaveModal] = useState(false);
+  const [showGatePass, setShowGatePass]       = useState(false);
+  const [showLeaveModal, setShowLeaveModal]   = useState(false);
+  const [showFeeReceipt, setShowFeeReceipt]   = useState(false);
 
   const totalHousePoints = LITTLE_STEPS_LOGS.reduce((s, l) => s + l.housePointsAwarded, 0);
 
@@ -83,7 +85,8 @@ export default function ParentDashboard() {
             <Calendar className="w-6 h-6 text-amber-700" />
             <span className="text-xs font-medium text-slate-700">Apply for Leave</span>
           </button>
-          <button className="flex flex-col items-center gap-2 p-4 bg-white border border-slate-200 rounded-xl hover:border-green-300 hover:bg-green-50 transition text-center">
+          <button onClick={() => setShowFeeReceipt(true)}
+            className="flex flex-col items-center gap-2 p-4 bg-white border border-slate-200 rounded-xl hover:border-green-300 hover:bg-green-50 transition text-center">
             <FileText className="w-6 h-6 text-green-700" />
             <span className="text-xs font-medium text-slate-700">Fee Receipt</span>
           </button>
@@ -123,6 +126,11 @@ export default function ParentDashboard() {
         className="Class 1-A"
         teacherName="Miss Priya Nair"
         parentName="Mrs. Anjali Sharma"
+      />
+
+      <FeeReceiptModal
+        isOpen={showFeeReceipt}
+        onClose={() => setShowFeeReceipt(false)}
       />
     </>
   );
