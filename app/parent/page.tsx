@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { CheckCircle, IndianRupee, Bus, Trophy, QrCode, FileText, Calendar } from 'lucide-react';
 import StatusCard from '../components/StatusCard';
 import GatePassModal from '../components/GatePassModal';
+import LeaveModal from '../components/LeaveModal';
 import { LITTLE_STEPS_LOGS, FEE_RECORD } from '../lib/dummyData';
 
 const HOUSE_COLORS: Record<string, string> = {
@@ -14,7 +15,8 @@ const HOUSE_COLORS: Record<string, string> = {
 };
 
 export default function ParentDashboard() {
-  const [showGatePass, setShowGatePass] = useState(false);
+  const [showGatePass, setShowGatePass]   = useState(false);
+  const [showLeaveModal, setShowLeaveModal] = useState(false);
 
   const totalHousePoints = LITTLE_STEPS_LOGS.reduce((s, l) => s + l.housePointsAwarded, 0);
 
@@ -76,7 +78,8 @@ export default function ParentDashboard() {
             <QrCode className="w-6 h-6 text-blue-800" />
             <span className="text-xs font-medium text-slate-700">Generate Gate Pass</span>
           </button>
-          <button className="flex flex-col items-center gap-2 p-4 bg-white border border-slate-200 rounded-xl hover:border-amber-300 hover:bg-amber-50 transition text-center">
+          <button onClick={() => setShowLeaveModal(true)}
+            className="flex flex-col items-center gap-2 p-4 bg-white border border-slate-200 rounded-xl hover:border-amber-300 hover:bg-amber-50 transition text-center">
             <Calendar className="w-6 h-6 text-amber-700" />
             <span className="text-xs font-medium text-slate-700">Apply for Leave</span>
           </button>
@@ -112,6 +115,15 @@ export default function ParentDashboard() {
           onClose={() => setShowGatePass(false)}
         />
       )}
+
+      <LeaveModal
+        isOpen={showLeaveModal}
+        onClose={() => setShowLeaveModal(false)}
+        studentName="Aarav Sharma"
+        className="Class 1-A"
+        teacherName="Miss Priya Nair"
+        parentName="Mrs. Anjali Sharma"
+      />
     </>
   );
 }

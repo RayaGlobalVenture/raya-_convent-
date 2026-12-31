@@ -126,6 +126,20 @@ export interface PreTestRecord {
   testCategory?: TestCategory;
 }
 
+export interface LeaveApplication {
+  id: string;
+  studentId: string;
+  studentName: string;
+  className: string;
+  teacherName: string;
+  fromDate: string;
+  toDate: string;
+  reason: string;
+  parentName: string;
+  submittedAt: string;
+  status: 'SUBMITTED' | 'APPROVED' | 'REJECTED';
+}
+
 // Fees & Payroll
 export interface StudentFeeRow {
   id: string;
