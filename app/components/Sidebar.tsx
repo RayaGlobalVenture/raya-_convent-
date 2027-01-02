@@ -2,16 +2,19 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { School, Home, ClipboardList, Users, IndianRupee, QrCode, LogOut, Bell, ClipboardCheck } from 'lucide-react';
+import { School, Home, ClipboardList, Users, IndianRupee, QrCode, LogOut, Bell, ClipboardCheck, BookOpen, Calendar } from 'lucide-react';
 import { useAuth } from '../lib/AuthContext';
 import { useSchool } from '../context/SchoolContext';
 import type { Role } from '../lib/types';
 
 const NAV_ITEMS: Record<Role, { href: string; label: string; icon: React.ElementType }[]> = {
   PARENT: [
-    { href: '/parent',         label: 'Dashboard',   icon: Home },
-    { href: '/parent',         label: 'Fee Receipt',  icon: IndianRupee },
-    { href: '/parent',         label: 'Gate Pass',    icon: QrCode },
+    { href: '/parent',          label: 'Dashboard',           icon: Home        },
+    { href: '/parent/homework', label: 'Homework & Diary',    icon: BookOpen    },
+    { href: '/parent/notices',  label: 'Notices & Circulars', icon: Bell        },
+    { href: '/parent/leaves',   label: 'Leave Requests',      icon: Calendar    },
+    { href: '/parent',          label: 'Fee Receipt',         icon: IndianRupee },
+    { href: '/parent',          label: 'Gate Pass',           icon: QrCode      },
   ],
   TEACHER: [
     { href: '/teacher',        label: 'Attendance',   icon: ClipboardList },

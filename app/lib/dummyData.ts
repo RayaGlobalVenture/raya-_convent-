@@ -1,6 +1,6 @@
 import type { User, Student, AttendanceRecord, LittleStepsLog, FeeRecord, AdmissionInquiry,
               AdminNotification, PreTestRecord, StudentFeeRow, StaffSalaryRow,
-              QuizQuestion, TestCategory } from './types';
+              QuizQuestion, TestCategory, HomeworkEntry, LeaveApplication } from './types';
 
 export const DEMO_USERS: Record<string, User> = {
   PARENT: {
@@ -90,6 +90,30 @@ export const FEE_RECEIPT_DETAILS = {
   approvedBy:  'Mr. Joseph Thomas',
   approverRole: 'School Accountant',
 };
+
+export const HOMEWORK_ENTRIES: HomeworkEntry[] = [
+  { id: 'hw-01', subject: 'Maths',   description: 'Page 12, Q1–Q5',                       teacherName: 'Miss Priya Nair', assignedDate: '2027-01-02', dueDate: '2027-01-03' },
+  { id: 'hw-02', subject: 'English', description: 'Write 5 sentences about your pet',      teacherName: 'Miss Priya Nair', assignedDate: '2027-01-02', dueDate: '2027-01-03' },
+  { id: 'hw-03', subject: 'EVS',     description: 'Draw and label the parts of a plant',   teacherName: 'Miss Priya Nair', assignedDate: '2027-01-02', dueDate: '2027-01-04' },
+  { id: 'hw-04', subject: 'Hindi',   description: 'Write Barakhadi (क से ज्ञ)',             teacherName: 'Miss Priya Nair', assignedDate: '2027-01-02', dueDate: '2027-01-04' },
+];
+
+export const BUS_ROUTE_DETAIL = {
+  routeNo:       'Route 4',
+  stopName:      'Sector 12 Gate',
+  pickupTime:    '7:45 AM',
+  dropTime:      '2:30 PM',
+  driverName:    'Mr. Ramesh Kumar',
+  driverPhone:   '98100 55555',
+  conductorName: 'Mr. Sunil Yadav',
+  conductorPhone:'98200 66666',
+  busNo:         'DL 3C 4521',
+};
+
+export const SAMPLE_LEAVE_HISTORY: LeaveApplication[] = [
+  { id: 'lv-01', studentId: 'stu-01', studentName: 'Aarav Sharma', className: 'Class 1-A', teacherName: 'Miss Priya Nair', fromDate: '2026-12-15', toDate: '2026-12-16', reason: 'Family function',      parentName: 'Mrs. Anjali Sharma', submittedAt: '14 Dec 2026', status: 'APPROVED' },
+  { id: 'lv-02', studentId: 'stu-01', studentName: 'Aarav Sharma', className: 'Class 1-A', teacherName: 'Miss Priya Nair', fromDate: '2027-01-10', toDate: '2027-01-10', reason: 'Medical appointment', parentName: 'Mrs. Anjali Sharma', submittedAt: '2 Jan 2027',  status: 'PENDING'   },
+];
 
 export const ADMISSION_INQUIRIES: AdmissionInquiry[] = [
   { id: 'inq-01', childName: 'Rohan Kapoor',   applyingClass: 'Nursery',  parentName: 'Mrs. Priya Kapoor',   parentPhone: '98100 22233', source: 'Walk-in',  stage: 'NEW_INQUIRY',      date: '18 Dec 2026', docsVerified: false },

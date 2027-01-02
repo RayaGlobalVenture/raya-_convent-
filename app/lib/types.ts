@@ -137,7 +137,16 @@ export interface LeaveApplication {
   reason: string;
   parentName: string;
   submittedAt: string;
-  status: 'SUBMITTED' | 'APPROVED' | 'REJECTED';
+  status: 'SUBMITTED' | 'APPROVED' | 'REJECTED' | 'PENDING';
+}
+
+export interface HomeworkEntry {
+  id: string;
+  subject: string;
+  description: string;
+  teacherName: string;
+  assignedDate: string;
+  dueDate: string;
 }
 
 // Fees & Payroll

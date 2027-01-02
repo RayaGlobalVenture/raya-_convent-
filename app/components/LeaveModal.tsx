@@ -10,10 +10,11 @@ interface LeaveModalProps {
   className: string;
   teacherName: string;
   parentName: string;
+  onSubmitCallback?: (fromDate: string, toDate: string, reason: string) => void;
 }
 
 export default function LeaveModal({
-  isOpen, onClose, studentName, className: cls, teacherName, parentName,
+  isOpen, onClose, studentName, className: cls, teacherName, parentName, onSubmitCallback,
 }: LeaveModalProps) {
   const [fromDate, setFromDate]   = useState('');
   const [toDate, setToDate]       = useState('');
@@ -26,6 +27,7 @@ export default function LeaveModal({
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitted(true);
+    onSubmitCallback?.(fromDate, toDate, reason);
   }
 
   function handleClose() {

@@ -23,6 +23,7 @@ export interface SchoolConfig {
     houseTeams: string;
   };
   examHallLabel: string;
+  admissionPrefix?: string;
 }
 
 export function toSlug(name: string): string {
@@ -57,6 +58,7 @@ export const DEFAULT_SCHOOLS: SchoolConfig[] = [
       houseTeams: '4',
     },
     examHallLabel: "St. Mary's Main Hall",
+    admissionPrefix: 'STM',
   },
   {
     id: 'holy-cross',
@@ -82,6 +84,7 @@ export const DEFAULT_SCHOOLS: SchoolConfig[] = [
       houseTeams: '4',
     },
     examHallLabel: 'Holy Cross Main Auditorium',
+    admissionPrefix: 'HC',
   },
   {
     id: 'delhi-public',
@@ -107,6 +110,7 @@ export const DEFAULT_SCHOOLS: SchoolConfig[] = [
       houseTeams: '6',
     },
     examHallLabel: 'DPS Sector 45 Examination Centre',
+    admissionPrefix: 'DPS',
   },
   {
     id: 'shri-vivekananda',
@@ -132,5 +136,6 @@ export const DEFAULT_SCHOOLS: SchoolConfig[] = [
       houseTeams: '4',
     },
     examHallLabel: 'SVV Main Hall, FC Road',
+    admissionPrefix: 'SVV',
   },
 ];
