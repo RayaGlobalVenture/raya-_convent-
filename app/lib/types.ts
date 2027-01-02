@@ -1,6 +1,6 @@
 export type Role = 'PARENT' | 'TEACHER' | 'ADMIN' | 'ACCOUNTANT';
 export type House = 'Red' | 'Blue' | 'Green' | 'Yellow';
-export type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'LEAVE';
+export type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'LATE' | 'LEAVE';
 export type FeeStatus = 'PAID' | 'PENDING';
 export type InquiryStage = 'NEW_INQUIRY' | 'CAMPUS_VISIT' | 'DOC_VERIFICATION' | 'ENROLLED';
 

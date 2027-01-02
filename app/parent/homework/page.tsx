@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BookOpen, CheckCircle2, Circle } from 'lucide-react';
 import { HOMEWORK_ENTRIES } from '../../lib/dummyData';
+import type { HomeworkEntry } from '../../lib/types';
 
 const SUBJECT_COLORS: Record<string, string> = {
   Maths:   'bg-blue-100 text-blue-700',
@@ -17,6 +18,19 @@ function formatDate(iso: string) {
 
 export default function HomeworkPage() {
   const [done, setDone] = useState<Set<string>>(new Set());
+  const [allEntries, setAllEntries] = useState<HomeworkEntry[]>(HOMEWORK_ENTRIES);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const stored = JSON.parse(localStorage.getItem('teacher_homework') ?? '[]') as HomeworkEntry[];
+      if (stored.length > 0) {
+        const existing = new Set(HOMEWORK_ENTRIES.map(h => h.id));
+        const newOnes  = stored.filter(h => !existing.has(h.id));
+        setAllEntries([...newOnes, ...HOMEWORK_ENTRIES]);
+      }
+    } catch { /* ignore */ }
+  }, []);
 
   function toggle(id: string) {
     setDone(prev => {
@@ -26,8 +40,8 @@ export default function HomeworkPage() {
     });
   }
 
-  const pending   = HOMEWORK_ENTRIES.filter(h => !done.has(h.id));
-  const completed = HOMEWORK_ENTRIES.filter(h =>  done.has(h.id));
+  const pending   = allEntries.filter(h => !done.has(h.id));
+  const completed = allEntries.filter(h =>  done.has(h.id));
 
   return (
     <div className="p-5 md:p-8 max-w-3xl mx-auto space-y-6">
@@ -90,7 +104,7 @@ export default function HomeworkPage() {
         </div>
       )}
 
-      {HOMEWORK_ENTRIES.length === 0 && (
+      {allEntries.length === 0 && (
         <div className="text-center py-16 text-slate-400">
           <BookOpen className="w-10 h-10 mx-auto mb-3 opacity-30" />
           <p className="text-sm">No homework assigned today.</p>

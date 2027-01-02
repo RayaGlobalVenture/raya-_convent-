@@ -91,6 +91,13 @@ export const FEE_RECEIPT_DETAILS = {
   approverRole: 'School Accountant',
 };
 
+export const SCHOOL_TEACHER_INFO: Record<string, { teacherName: string; className: string }> = {
+  'stmarys':           { teacherName: 'Miss Priya Nair',     className: 'Class 1-A' },
+  'holy-cross':        { teacherName: 'Mr. Thomas George',   className: 'Class 4-B' },
+  'delhi-public':      { teacherName: 'Mrs. Sunita Kapoor',  className: 'Class 3-A' },
+  'shri-vivekananda':  { teacherName: 'Mr. Rajan Deshmukh',  className: 'Class 2-C' },
+};
+
 export const HOMEWORK_ENTRIES: HomeworkEntry[] = [
   { id: 'hw-01', subject: 'Maths',   description: 'Page 12, Q1–Q5',                       teacherName: 'Miss Priya Nair', assignedDate: '2027-01-02', dueDate: '2027-01-03' },
   { id: 'hw-02', subject: 'English', description: 'Write 5 sentences about your pet',      teacherName: 'Miss Priya Nair', assignedDate: '2027-01-02', dueDate: '2027-01-03' },

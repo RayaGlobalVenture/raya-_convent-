@@ -7,7 +7,9 @@ import { useAuth } from '../lib/AuthContext';
 import { useSchool } from '../context/SchoolContext';
 import type { Role } from '../lib/types';
 
-const NAV_ITEMS: Record<Role, { href: string; label: string; icon: React.ElementType }[]> = {
+type NavItem = { href: string; label: string; icon: React.ElementType; badge?: number };
+
+const NAV_ITEMS: Record<Role, NavItem[]> = {
   PARENT: [
     { href: '/parent',          label: 'Dashboard',           icon: Home        },
     { href: '/parent/homework', label: 'Homework & Diary',    icon: BookOpen    },
@@ -17,7 +19,11 @@ const NAV_ITEMS: Record<Role, { href: string; label: string; icon: React.Element
     { href: '/parent',          label: 'Gate Pass',           icon: QrCode      },
   ],
   TEACHER: [
-    { href: '/teacher',        label: 'Attendance',   icon: ClipboardList },
+    { href: '/teacher',          label: 'Attendance',         icon: ClipboardList  },
+    { href: '/teacher/leaves',   label: 'Leave Requests',     icon: Calendar, badge: 1 },
+    { href: '/teacher/homework', label: 'Homework & Diary',   icon: BookOpen       },
+    { href: '/teacher/marks',    label: 'Marks & Exams',      icon: ClipboardCheck },
+    { href: '/teacher/students', label: 'My Class Students',  icon: Users          },
   ],
   ADMIN: [
     { href: '/admin/admissions',     label: 'Admissions',         icon: Users          },
@@ -27,7 +33,7 @@ const NAV_ITEMS: Record<Role, { href: string; label: string; icon: React.Element
     { href: '/admin/fees-payroll',   label: 'Fees & Payroll',     icon: IndianRupee    },
   ],
   ACCOUNTANT: [
-    { href: '/admin/admissions', label: 'Fees',       icon: IndianRupee },
+    { href: '/admin/admissions', label: 'Fees', icon: IndianRupee },
   ],
 };
 
@@ -63,7 +69,7 @@ export default function Sidebar({ role }: { role: Role }) {
 
       {/* Nav */}
       <nav className="flex-1 p-3 space-y-1">
-        {items.map(({ href, label, icon: Icon }) => {
+        {items.map(({ href, label, icon: Icon, badge }) => {
           const active = pathname === href;
           return (
             <Link key={label} href={href}
@@ -71,7 +77,12 @@ export default function Sidebar({ role }: { role: Role }) {
                 active ? 'bg-white/10 text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'
               }`}>
               <Icon className="w-4 h-4 flex-shrink-0" />
-              {label}
+              <span className="flex-1">{label}</span>
+              {badge ? (
+                <span className="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">
+                  {badge}
+                </span>
+              ) : null}
             </Link>
           );
         })}
